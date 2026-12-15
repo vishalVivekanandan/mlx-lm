@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 import mlx.core as mx
 
-from mlx_lm.gguf import convert_to_gguf
+from mlx_lm.gguf import convert_to_gguf, prepare_metadata
 
 
 class TestConvertToGGUFWithoutMocks(unittest.TestCase):
@@ -58,6 +58,22 @@ class TestConvertToGGUFWithoutMocks(unittest.TestCase):
         convert_to_gguf(model_path, weights, config, output_file_path)
         called_args, _ = mock_save_gguf.call_args
         self.assertEqual(called_args[0], output_file_path)
+
+    def test_prepare_metadata_rope_type(self):
+        vocab = MagicMock()
+        vocab.all_tokens.return_value = []
+        vocab.vocab_size = 0
+        vocab.tokenizer.bos_token_id = None
+        vocab.tokenizer.eos_token_id = None
+        vocab.tokenizer.unk_token_id = None
+
+        for key in ["type", "rope_type"]:
+            with self.subTest(key=key):
+                config = {"rope_scaling": {key: "linear", "factor": 2.0}}
+                metadata = prepare_metadata(config, vocab)
+                self.assertEqual(metadata.get("llama.rope.scaling.type"), "linear")
+                self.assertIn("llama.rope.scaling.factor", metadata)
+                self.assertEqual(metadata["llama.rope.scaling.factor"].item(), 2.0)
 
 
 if __name__ == "__main__":

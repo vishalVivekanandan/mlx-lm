@@ -210,7 +210,9 @@ def prepare_metadata(config, vocab):
     }
 
     rope_scaling = config.get("rope_scaling")
-    if rope_scaling is not None and (typ := rope_scaling.get("type")):
+    if rope_scaling is not None and (
+        typ := rope_scaling.get("type") or rope_scaling.get("rope_type")
+    ):
         rope_factor = rope_scaling.get("factor")
         f_rope_scale = rope_factor
         if typ == "linear":
