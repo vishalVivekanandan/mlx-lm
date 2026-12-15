@@ -48,6 +48,17 @@ class TestDatasets(unittest.TestCase):
         self.assertTrue(len(valid[0]) > 0)
         self.assertTrue(isinstance(train, datasets.TextDataset))
 
+    def test_text_empty(self):
+        data = {"text": ""}
+        self.save_data(4 * [data])
+        args = types.SimpleNamespace(train=True, test=False, data=self.test_dir)
+        tokenizer = AutoTokenizer.from_pretrained(HF_MODEL_PATH, local_files_only=True)
+        train, valid, test = datasets.load_dataset(args, tokenizer)
+        self.assertEqual(tokenizer.encode(""), [])
+        tokens, offset = train.process(train[0])
+        self.assertEqual(tokens, [tokenizer.eos_token_id])
+        self.assertEqual(offset, 0)
+
     def test_completions(self):
         data = {"prompt": "What is the capital of France?", "completion": "Paris."}
         self.save_data(4 * [data])

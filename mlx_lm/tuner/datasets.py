@@ -27,7 +27,7 @@ class TextDataset:
 
     def process(self, d):
         d = self.tokenizer.encode(d[self.text_key])
-        if d[-1] != self.tokenizer.eos_token_id:
+        if not d or d[-1] != self.tokenizer.eos_token_id:
             d.append(self.tokenizer.eos_token_id)
         return (d, 0)
 
