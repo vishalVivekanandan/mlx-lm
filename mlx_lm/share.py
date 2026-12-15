@@ -110,12 +110,12 @@ def get_files(path):
 
 def format_bw(x):
     if x >= 1e9:
-        return f"{x / 1e9:.2} GB/s"
+        return f"{x / 1e9:.2f} GB/s"
     if x >= 1e6:
-        return f"{x / 1e6:.2} MB/s"
+        return f"{x / 1e6:.2f} MB/s"
     if x >= 1e3:
-        return f"{x / 1e3:.2} KB/s"
-    return f"{x:.2} B/s"
+        return f"{x / 1e3:.2f} KB/s"
+    return f"{x:.2f} B/s"
 
 
 def share_file(path, file, src, group=None):
