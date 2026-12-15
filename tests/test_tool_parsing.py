@@ -202,6 +202,17 @@ class TestToolParsing(unittest.TestCase):
             {"name": "get_weather", "arguments": {"postal_code": "123", "days": 3}},
         )
 
+    def test_longcat_no_arguments(self):
+        # A call to a function with no arguments has no arg keys after the name.
+        self.assertEqual(
+            longcat.parse_tool_call("get_time", None),
+            {"name": "get_time", "arguments": {}},
+        )
+        self.assertEqual(
+            longcat.parse_tool_call("\nget_time\n", None),
+            {"name": "get_time", "arguments": {}},
+        )
+
     def test_pythonic_single_quoted_args_with_commas(self):
         # LFM2.5 emits single-quoted strings; embedded commas must not truncate
         test_case = "[write(filePath='/tmp/hello.py', " "content='# Hello, world!')]"

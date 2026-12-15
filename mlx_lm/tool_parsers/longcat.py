@@ -56,7 +56,8 @@ def parse_tool_call(text: str, tools: list[Any] | None = None):
         except json.JSONDecodeError:
             pass
 
-    func_name = _func_name_regex.search(text).group(1).strip()
+    match = _func_name_regex.search(text)
+    func_name = (match.group(1) if match else text).strip()
     pairs = _func_arg_regex.findall(text)
     arg_dct = {}
     for key, value in pairs:
