@@ -109,7 +109,7 @@ def main():
         model, tokenizer, config = load(
             model_path,
             return_config=True,
-            tokenizer_config={"trust_remote_code": True},
+            tokenizer_config={"trust_remote_code": args.trust_remote_code},
             model_config={"quantize_activations": args.quantize_activations},
             trust_remote_code=args.trust_remote_code,
         )
