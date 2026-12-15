@@ -104,6 +104,19 @@ class TestMLXLM(unittest.TestCase):
 
         self.assertEqual(result, ["answer"])
 
+    @patch("mlx_lm.evaluate.batch_generate")
+    def test_generate_strip_thinking_before_until(self, mock_batch_generate):
+        self.mock_tokenizer.has_thinking = True
+        self.mock_tokenizer.think_end = "</think>"
+        mock_batch_generate.return_value.texts = [
+            "<think>step 1\n\nstep 2</think>42\n\nmore"
+        ]
+        request = MagicMock(args=("prompt", {"until": ["\n\n"]}))
+
+        result = self.mlx_lm.generate_until([request])
+
+        self.assertEqual(result, ["42"])
+
     def test_loglikelihood_scores_only_continuation_after_context_truncation(self):
         def mock_score_fn(inputs, cache=None):
             targets = inputs[:, 1:]

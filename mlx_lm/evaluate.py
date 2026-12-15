@@ -360,9 +360,9 @@ class MLXLM(LM):
         ).texts
 
         for e, (text, opt) in enumerate(zip(completions, options)):
-            completions[e] = _rstrip_until(text, opt["until"])
             if self.tokenizer.has_thinking:
-                completions[e] = _lstrip(completions[e], self.tokenizer.think_end)
+                text = _lstrip(text, self.tokenizer.think_end)
+            completions[e] = _rstrip_until(text, opt["until"])
 
         # Gather the completions
         if group.size() > 1:
