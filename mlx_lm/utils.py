@@ -550,7 +550,7 @@ def load_model(
             if isinstance(m, nn.QuantizedLinear):
                 if m.mode not in ("nvfp4", "mxfp8"):
                     raise ValueError(
-                        "Mode ({m.mode}) does not support activation quantization"
+                        f"Mode ({m.mode}) does not support activation quantization"
                     )
                 if m.get("bias", False):
                     raise ValueError(

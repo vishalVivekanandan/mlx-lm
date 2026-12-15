@@ -183,6 +183,12 @@ class TestUtils(unittest.TestCase):
         self.assertEqual(model.custom_attribute, "This is a custom model")
         self.assertTrue(hasattr(model, "qwenWeights"))
 
+    def test_load_model_quantize_activations_unsupported_mode(self):
+        model_path = utils.hf_repo_to_path(HF_MODEL_PATH)
+        with self.assertRaises(ValueError) as cm:
+            utils.load_model(model_path, model_config={"quantize_activations": True})
+        self.assertIn("Mode (affine)", str(cm.exception))
+
     def test_get_classes_remaps_bailing_v3_architecture(self):
         from mlx_lm.models import bailing_moe_v3
 
