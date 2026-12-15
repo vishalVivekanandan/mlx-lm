@@ -129,6 +129,21 @@ class TestTokenizers(unittest.TestCase):
         detokenizer.add_token(partial)
         self.assertEqual(detokenizer.last_segment, "")
 
+    def test_bpe_detokenizer_nul_byte(self):
+        class Tokenizer:
+            def __len__(self):
+                return 2
+
+            def convert_ids_to_tokens(self, ids):
+                # In a BPE vocabulary "Ā" is the byte 0x00.
+                return ["Ā", "a"]
+
+        detokenizer = BPEStreamingDetokenizer(Tokenizer())
+        for token in (1, 0, 1):
+            detokenizer.add_token(token)
+        detokenizer.finalize()
+        self.assertEqual(detokenizer.text, "a\x00a")
+
     def test_special_tokens(self):
         tokenizer_repo = "mlx-community/DeepSeek-Coder-V2-Lite-Instruct-4bit-mlx"
         tokenizer = load_tokenizer(tokenizer_repo)
